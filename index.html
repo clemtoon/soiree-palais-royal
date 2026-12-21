@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une soirée au Palais Royal</title>
+<meta name="claude:search" content="Petit site cadeau de Noël, à ouvrir depuis un QR code. Il présente une soirée à deux à Paris : une heure de spa privatisé avec bain à remous et hammam, puis un dîner en trois temps au Café 52, dans un hôtel cinq étoiles. Ambiance chaude et tamisée, photos, menu, infos pratiques et avis. Aussi appelé carte cadeau, bon cadeau, invitation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Idée : une soirée aux bougies. Fond brun chaud, ambre de bougie, texte crème. Mise en page alignée à gauche, une colonne de lecture, photos pleine largeur. */
+:root{
+  --bg:#1c1613;
+  --panel:#272019;
+  --text:#f3e9db;
+  --muted:#bba998;
+  --amber:#e8ac5a;
+  --line:#3a2f26;
+  --display:"Fraunces",Georgia,serif;
+  --body:"Figtree",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:.6em}
+p{margin:0 0 1em}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+
+.hero{position:relative;min-height:440px;display:flex;align-items:flex-end;background:#000 url(img/hero.jpg) center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 4%,rgba(28,22,19,.55) 45%,rgba(28,22,19,.1))}
+.hero .wrap{position:relative;padding-bottom:40px;padding-top:160px;width:100%}
+.hero small{display:block;color:var(--amber);letter-spacing:.14em;text-transform:uppercase;font-weight:600;font-size:.78rem;margin-bottom:14px}
+.hero h1{font-size:clamp(2.4rem,9vw,4.4rem);font-weight:600}
+.hero h1 em{font-weight:400;color:var(--amber)}
+
+.letter p{font-family:var(--display);font-size:1.3rem;line-height:1.55}
+.letter .sign{color:var(--muted);font-style:italic}
+
+.step{display:grid;grid-template-columns:72px 1fr;gap:4px 18px;margin-bottom:44px}
+.step time{font-family:var(--display);font-size:2.2rem;color:var(--amber);line-height:1}
+.step h3{font-size:1.5rem;margin-bottom:6px}
+.step p{color:var(--muted);margin:0}
+.step + img,.photo{width:100%;border-radius:4px;margin:-14px 0 44px;aspect-ratio:3/2;object-fit:cover}
+.photo.tall{aspect-ratio:4/3}
+
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;scrollbar-width:thin}
+.strip img{flex:0 0 min(78vw,420px);min-width:0;height:300px;object-fit:cover;scroll-snap-align:center;border-radius:4px}
+.nav{display:flex;gap:10px;margin:14px 20px 0;max-width:680px}
+@media(min-width:760px){.nav{margin-left:max(20px,calc(50vw - 340px))}.strip{padding-left:max(20px,calc(50vw - 340px))}}
+.nav button{background:none;border:1px solid var(--line);color:var(--text);width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+.nav button:hover{border-color:var(--amber);color:var(--amber)}
+
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 0;font-family:var(--display);font-size:1.35rem;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--amber)}
+details[open] summary::after{content:"–"}
+summary::-webkit-details-marker{display:none}
+details ul{margin:0 0 18px;padding:0;list-style:none}
+details li{padding:8px 0;color:var(--muted);font-size:.97rem}
+details li b{color:var(--text);font-weight:600}
+.note{color:var(--muted);font-size:.9rem;margin-top:16px}
+
+dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:14px 16px}
+dt{color:var(--amber);font-weight:600;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding-top:3px}
+dd{margin:0}
+
+blockquote{margin:0 0 28px;padding-left:18px;border-left:2px solid var(--amber)}
+blockquote p{font-family:var(--display);font-style:italic;font-size:1.15rem;margin-bottom:4px}
+blockquote cite{color:var(--muted);font-size:.88rem;font-style:normal}
+
+.go{background:var(--panel);border-radius:6px;padding:32px 24px}
+.go p{margin-bottom:20px}
+.btn{display:inline-block;background:var(--amber);color:#1c1613;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:999px}
+.btn:hover{filter:brightness(1.08)}
+footer{padding:0 0 56px;color:var(--muted);font-size:.85rem}
+@media(max-width:420px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <small>Joyeux Noël</small>
+    <h1>Une soirée à Paris, <em>rien que pour mes girlz.</em></h1>
+  </div>
+</header>
+
+<main>
+<section class="letter">
+  <div class="wrap">
+    <p>Vous êtes invitées toutes les deux au Grand Hôtel du Palais Royal : une heure de spa pour vous seules, puis un dîner tranquille juste en dessous.</p>
+    <p>Prenez le temps de choisir la date. Vous n'avez rien d'autre à faire que d'en profiter.</p>
+    <p class="sign">Joyeux Noël, I love you.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Le programme</h2>
+
+    <div class="step">
+      <time>18h</time>
+      <div>
+        <h3>Le spa, privatisé</h3>
+        <p>Une heure pour vous seules, avec le bain à remous et le hammam. Personne d'autre dans le spa pendant votre créneau.</p>
+      </div>
+    </div>
+    <img class="photo" src="img/spa.jpg" alt="Le bain à remous du spa, entouré de bougies" width="1200" height="800" loading="lazy">
+
+    <div class="step">
+      <time>19h</time>
+      <div>
+        <h3>Le dîner au Café 52</h3>
+        <p>Un menu en trois temps, entrée, plat, dessert, à choisir à la carte. Une coupe de champagne ou un cocktail l'accompagne. Cuisine de saison, produits souvent bio.</p>
+      </div>
+    </div>
+    <img class="photo" src="img/table.jpg" alt="Une table du Café 52 vue du dessus, plats et cocktails" width="1200" height="800" loading="lazy">
+  </div>
+</section>
+
+<div style="padding-bottom:64px">
+  <div class="strip" id="strip" tabindex="0" aria-label="Photos de l'hôtel et du Café 52">
+    <img src="img/poulet.jpg" alt="Suprême de volaille fermière" width="1200" height="800" loading="lazy">
+    <img src="img/chou.jpg" alt="Chou-fleur rôti épicé au yaourt menthe" width="1200" height="800" loading="lazy">
+    <img src="img/cafe.jpg" alt="La salle du Café 52" width="1200" height="800" loading="lazy">
+    <img src="img/terrasse.jpg" alt="La terrasse dans la cour de l'hôtel" width="1200" height="800" loading="lazy">
+    <img src="img/panisse.jpg" alt="Panisses au romarin, yaourt à l'estragon" width="1200" height="800" loading="lazy">
+    <img src="img/hammam.jpg" alt="L'entrée du hammam, marbre blanc" width="1200" height="800" loading="lazy">
+    <img src="img/facade.jpg" alt="La cour du Grand Hôtel du Palais Royal" width="1200" height="800" loading="lazy">
+  </div>
+  <div class="nav">
+    <button type="button" id="prev" aria-label="Photo précédente">←</button>
+    <button type="button" id="next" aria-label="Photo suivante">→</button>
+  </div>
+</div>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Ce que vous pourrez choisir</h2>
+    <p style="color:var(--muted)">Un exemple de la carte d'automne. Elle change avec les saisons.</p>
+
+    <details>
+      <summary>Entrées</summary>
+      <ul>
+        <li><b>Douceur d'Automne</b> : écrasé de potimarron bio, légumes croquants</li>
+        <li><b>Betterave « Good Mood »</b> : betteraves rôties, orange bio, crémeux estragon</li>
+        <li><b>Patate douce, kale &amp; feta</b> : patate douce bio rôtie, feta AOP, yaourt menthe, noix et grenade</li>
+        <li><b>Velouté Grand-Mère</b> : potimarron bio de Bretagne au curry, châtaignes concassées</li>
+        <li><b>Panisses du Sud</b> : panisses au romarin, yaourt à l'estragon</li>
+        <li><b>Tarama fumé maison</b> : œufs de truite bio, toast sans gluten</li>
+        <li><b>Dorade ponzu</b> : sashimi de dorade, pickles d'oignons rouges et gingembre, grenade, zestes de citron vert</li>
+        <li><b>Dim-sum</b> : crevettes sauvages ou légumes (4 ou 8 pièces)</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Plats</summary>
+      <ul>
+        <li><b>Dos de lieu noir</b> : curry rouge au lait de coco, légumes vapeur d'automne, riz complet de Camargue</li>
+        <li><b>Suprême de volaille fermière Label Rouge</b> : mousseline de panais bio, salsifis rôtis, jus de volaille</li>
+        <li><b>Fusilli sans gluten</b> : crème végétale, châtaigne, champignons et cébette</li>
+        <li><b>Le bowl healthy du Café 52</b> : quinoa, saumon mariné, patate douce rôtie, pickles de chou rouge, sésame, gingembre</li>
+        <li><b>Chou-fleur bio breton rôti épicé</b> : condiment chimichurri, yaourt menthe, amandes effilées</li>
+        <li><b>La frittata automnale</b> : potimarron du Finistère, feta AOP, chou kale, noisettes torréfiées</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Desserts</summary>
+      <ul>
+        <li><b>Mousse au chocolat</b> : aquafaba, chocolat noir 70 %, grué de cacao</li>
+        <li><b>Pavlova aux fruits de saison</b> : meringue, chantilly, coulis de fruits</li>
+        <li><b>Velours de marrons</b> : mousse légère à la crème de marrons, coulis cassis et mélisse</li>
+        <li><b>Poire verveine</b> : poire pochée, sirop verveine, tuile citron et sorbet citron</li>
+        <li><b>Glaces &amp; sorbets</b></li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Pour s'organiser</h2>
+    <dl>
+      <dt>Où</dt>
+      <dd>Grand Hôtel du Palais Royal<br>4 rue de Valois, 75001 Paris<br>Métro Palais Royal – Musée du Louvre (ligne 1)<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Grand+H%C3%B4tel+du+Palais+Royal+4+rue+de+Valois+Paris">Voir sur le plan</a></dd>
+      <dt>Quand</dt>
+      <dd>Spa de 18h à 19h, dîner à partir de 19h (service jusqu'à 22h).</dd>
+      <dt>Fermé</dt>
+      <dd>Les 24 et 25 décembre, les 31 décembre et 1er janvier, et le 14 février 2027.</dd>
+      <dt>Pour qui</dt>
+      <dd>Deux personnes. Les enfants ne sont pas admis.</dd>
+      <dt>Une question</dt>
+      <dd>L'hôtel : 01 42 96 15 35</dd>
+    </dl>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="go">
+      <h2>Prêtes à choisir votre date ?</h2>
+      <p>Le code de votre carte cadeau est écrit sur la carte papier. Vous en aurez besoin au moment de réserver sur Staycation.</p>
+      <a class="btn" href="https://www.staycation.co/fr/hotels/grand-hotel-du-palais-royal-1035/day/spa-privatif-1-et-diner-grand-hotel-du-palais-royal-5154">Réserver sur Staycation</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Photos et menu : Staycation et Grand Hôtel du Palais Royal.</div></footer>
+
+<script>
+const s=document.getElementById('strip'),step=()=>s.querySelector('img').offsetWidth+10;
+const go=d=>s.scrollBy({left:d*step(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('next').onclick=()=>go(1);
+s.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+</script>
+</body>
+</html>
